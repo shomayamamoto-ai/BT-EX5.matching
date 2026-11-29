@@ -4,16 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="refresh" content="0; url=app/">
-  <title>BT-EX5 会員サイト</title>
-  <link rel="icon" type="image/svg+xml" href="assets/bt-ex5-mark.svg?v=202611290626">
+  <title>BT-EX5 | 新潟・東京 紹介者制コミュニティ</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bt-ex5-mark.svg?v=202611290641">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="theme-color" content="#faf6f4">
   <meta name="apple-mobile-web-app-title" content="BT-EX5">
-  <script>location.replace("app/");</script>
+  <!-- サイトの入口: ログインしている方(この端末にログインの印がある方)は会員サイトへ、
+       それ以外の方は、ログインしなくても見られる公開ページ(about/)へ -->
+  <script>
+    (function () {
+      var member = false;
+      try { member = !!(sessionStorage.getItem("kouryukai-auth-session") || localStorage.getItem("kouryukai-auth-session")); } catch (e) { member = false; }
+      location.replace(member ? "app/" + location.hash : "about/");
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=about/"></noscript>
 </head>
 <body>
-  <p><a href="app/">BT-EX5 会員サイトへ移動します</a></p>
+  <p><a href="about/">BT-EX5 のご紹介ページへ</a> ・ <a href="app/">会員サイトへ</a></p>
 </body>
 </html>

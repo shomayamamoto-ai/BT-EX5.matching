@@ -64,14 +64,34 @@ html.op-intro-open, html.op-intro-open body { overflow: hidden; }
 .op-movie-btn svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
 .op-movie-btn:hover { background: rgba(168, 129, 62, 0.08); }
 .op-movie-btn:focus-visible { outline: 2px solid var(--accent, #a8813e); outline-offset: 2px; }
+/* 公開ページ(ログイン前に見られるご紹介のページ)へのリンク。ムービーのボタンと同じ形 */
+.hd-site-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid currentColor;
+  background: none;
+  color: var(--accent-dark, #c4472c);
+  border-radius: 999px;
+  padding: 5px 11px 5px 8px;
+  font: 700 12px "Noto Sans JP", sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.hd-site-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.hd-site-btn:hover { background: rgba(168, 129, 62, 0.08); }
+.hd-site-btn:focus-visible { outline: 2px solid var(--accent, #a8813e); outline-offset: 2px; }
 /* 狭い画面では ▶ だけにする */
 @media (max-width: 720px) {
   .op-movie-btn { padding: 0; width: 30px; height: 30px; justify-content: center; }
   .op-movie-btn span { display: none; }
   .op-movie-btn svg { margin-left: 2px; }
+  .hd-site-btn { padding: 0; width: 30px; height: 30px; justify-content: center; }
+  .hd-site-btn span { display: none; }
 }
 @media (max-width: 360px) {
-  .op-movie-btn { width: 26px; height: 26px; }
+  .op-movie-btn, .hd-site-btn { width: 26px; height: 26px; }
 }
 
 /* やわらかいデザインのムービー(明るい映像): まわりを黒で埋めない。

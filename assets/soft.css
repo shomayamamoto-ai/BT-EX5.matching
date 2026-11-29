@@ -113,6 +113,8 @@ h1, h2, h3, .app-h1, .app-h2 { color: var(--sf-ink); }
 .brand-name em { font-style: normal !important; background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
 .brand-sub { font-family: var(--lux-serif, "Shippori Mincho", serif) !important; font-weight: 700 !important; letter-spacing: 0.16em !important; margin-top: 2px !important; }
 @media (max-width: 420px) { .brand-name, .app-top .brand-name, .ref-header .brand-name { font-size: 27px !important; } }
+/* スマホの上の帯: 「公開ページ」のボタンも入るように、「BT-EX5」の字を画面の幅に合わせて少し小さくする */
+@media (max-width: 430px) { .app-top .brand-name, .ref-header .brand-name { font-size: clamp(20px, 5.6vw, 27px) !important; } }
 /* 筆記体の数字は小文字の高さしかないので、「5」だけ大きくして「EX」とそろえる */
 .brand-name .brand-num { display: inline-block; font-size: 1.55em; line-height: 0; margin-left: 0.02em; transform: translateY(0.02em); }
 .brand-light .brand-name { color: #fff !important; }
@@ -125,6 +127,7 @@ h1, h2, h3, .app-h1, .app-h2 { color: var(--sf-ink); }
 .ref-header-link:hover { color: var(--sf-coral-deep) !important; }
 .ref-header-cta { color: var(--sf-coral-deep) !important; border: 1px solid rgba(217, 119, 107, 0.5) !important; border-radius: 999px !important; background: #fff !important; }
 .op-movie-btn, .app-top .op-movie-btn, .ref-header .op-movie-btn { color: var(--sf-coral-deep) !important; border-color: rgba(217, 119, 107, 0.45) !important; background: #fff !important; }
+.hd-site-btn, .app-top .hd-site-btn, .ref-header .hd-site-btn { color: var(--sf-coral-deep) !important; border-color: rgba(217, 119, 107, 0.45) !important; background: #fff !important; }
 .op-movie-btn:hover { background: var(--sf-coral-soft) !important; }
 .app-me .app-avatar, .nav-me { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px rgba(217, 119, 107, 0.6) !important; }
 .nav-me { background: var(--grad) !important; color: #fff !important; }

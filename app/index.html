@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>BT-EX5 会員サイト</title>
   <style>html.guard-pending body { visibility: hidden; } html.guard-pending::after { content: "読み込み中…"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 15px sans-serif; color: #8f8173; background: #f6f2ea; }</style>
-  <link rel="icon" type="image/svg+xml" href="../assets/bt-ex5-mark.svg?v=202611290626">
+  <link rel="icon" type="image/svg+xml" href="../assets/bt-ex5-mark.svg?v=202611290641">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <meta name="theme-color" content="#faf6f4">
@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-  <link rel="stylesheet" href="app.css?v=202611290626">
-  <link rel="stylesheet" href="tab-dock.css?v=202611290626">
-  <link rel="stylesheet" href="../opening/intro.css?v=202611290626">
-  <link rel="stylesheet" href="../assets/lux.css?v=202611290626">
-  <link rel="stylesheet" href="../assets/soft.css?v=202611290626" data-theme="soft">
-  <link rel="stylesheet" href="../assets/deck-soft.css?v=202611290626">
-  <script src="../assets/theme.js?v=202611290626"></script>
-  <script src="../assets/ime-guard.js?v=202611290626"></script>
-  <script src="../assets/text-size.js?v=202611290626"></script>
+  <link rel="stylesheet" href="app.css?v=202611290641">
+  <link rel="stylesheet" href="tab-dock.css?v=202611290641">
+  <link rel="stylesheet" href="../opening/intro.css?v=202611290641">
+  <link rel="stylesheet" href="../assets/lux.css?v=202611290641">
+  <link rel="stylesheet" href="../assets/soft.css?v=202611290641" data-theme="soft">
+  <link rel="stylesheet" href="../assets/deck-soft.css?v=202611290641">
+  <script src="../assets/theme.js?v=202611290641"></script>
+  <script src="../assets/ime-guard.js?v=202611290641"></script>
+  <script src="../assets/text-size.js?v=202611290641"></script>
 </head>
 <body class="app-body">
   <header class="app-top">
@@ -33,6 +33,7 @@
     </a>
     <p class="app-title" id="appTitle"></p>
     <button type="button" class="app-search-btn" id="appSearchBtn" aria-label="アプリ内を検索" title="アプリ内を検索(/)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.41-1.41-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg></button>
+    <a href="../about/" class="hd-site-btn" aria-label="公開ページ(ログイン前に見られる BT-EX5 のご紹介)を見る" title="公開ページ(ログイン前に見られる BT-EX5 のご紹介)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4Z"/></svg><span>公開ページ</span></a>
     <button type="button" class="op-movie-btn" data-open-movie aria-label="オープニングムービーを見る" title="オープニングムービーを見る"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg><span>ムービー</span></button>
     <a href="#feed" class="app-bell" id="appBell" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><span class="app-badge" id="appBellCount" hidden></span></a>
     <a href="#me" class="app-me" id="appMe" aria-label="マイページ"></a>
@@ -46,47 +47,47 @@
     <a href="../terms/">利用規約</a>
     <p class="site-copy">© 2026 BT-EX5</p>
     <p class="site-credit">Created by <a href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=credit" target="_blank" rel="noopener">Shoma Yamamoto</a></p>
-    <a class="site-maker" href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=footer_logo" target="_blank" rel="noopener"><img src="../assets/lumenium-logo.svg?v=202611290626" alt="Lumenium" width="115" height="24"><span>Webサイト・システム制作のご相談はこちら</span></a>
+    <a class="site-maker" href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=footer_logo" target="_blank" rel="noopener"><img src="../assets/lumenium-logo.svg?v=202611290641" alt="Lumenium" width="115" height="24"><span>Webサイト・システム制作のご相談はこちら</span></a>
   </footer>
 
-  <script src="../referral/data.js?v=202611290626"></script>
-  <script src="../referral/scoring.js?v=202611290626"></script>
-  <script src="../referral/consult.js?v=202611290626"></script>
-  <script src="../auth/api.js?v=202611290626"></script>
-  <script src="../auth/session.js?v=202611290626"></script>
-  <script src="../auth/profile-transfer.js?v=202611290626"></script>
-  <script src="vendor/qrcode.js?v=202611290626"></script>
-  <script src="../referral/partners.js?v=202611290626"></script>
-  <script src="../assets/icons.js?v=202611290626"></script>
-  <script src="tab-dock.js?v=202611290626"></script>
-  <script src="core.js?v=202611290626"></script>
-  <script src="home.js?v=202611290626"></script>
-  <script src="tasks.js?v=202611290626"></script>
-  <script src="calendar.js?v=202611290626"></script>
-  <script src="search.js?v=202611290626"></script>
-  <script src="pitch.js?v=202611290626"></script>
-  <script src="round.js?v=202611290626"></script>
-  <script src="deck-edit.js?v=202611290626"></script>
-  <script src="slide-edit.js?v=202611290626"></script>
-  <script src="ops.js?v=202611290626"></script>
-  <script src="surveys.js?v=202611290626"></script>
-  <script src="guide.js?v=202611290626"></script>
-  <script src="tour.js?v=202611290626"></script>
-  <script src="billing.js?v=202611290626"></script>
-  <script src="log.js?v=202611290626"></script>
-  <script src="seeds.js?v=202611290626"></script>
-  <script src="stats.js?v=202611290626"></script>
-  <script src="events.js?v=202611290626"></script>
-  <script src="invite.js?v=202611290626"></script>
-  <script src="materials.js?v=202611290626"></script>
-  <script src="talk.js?v=202611290626"></script>
-  <script src="ai.js?v=202611290626"></script>
-  <script src="learn.js?v=202611290626"></script>
-  <script src="me.js?v=202611290626"></script>
-  <script src="feed.js?v=202611290626"></script>
-  <script src="push.js?v=202611290626"></script>
-  <script src="admin.js?v=202611290626"></script>
-  <script src="../opening/intro.js?v=202611290626"></script>
+  <script src="../referral/data.js?v=202611290641"></script>
+  <script src="../referral/scoring.js?v=202611290641"></script>
+  <script src="../referral/consult.js?v=202611290641"></script>
+  <script src="../auth/api.js?v=202611290641"></script>
+  <script src="../auth/session.js?v=202611290641"></script>
+  <script src="../auth/profile-transfer.js?v=202611290641"></script>
+  <script src="vendor/qrcode.js?v=202611290641"></script>
+  <script src="../referral/partners.js?v=202611290641"></script>
+  <script src="../assets/icons.js?v=202611290641"></script>
+  <script src="tab-dock.js?v=202611290641"></script>
+  <script src="core.js?v=202611290641"></script>
+  <script src="home.js?v=202611290641"></script>
+  <script src="tasks.js?v=202611290641"></script>
+  <script src="calendar.js?v=202611290641"></script>
+  <script src="search.js?v=202611290641"></script>
+  <script src="pitch.js?v=202611290641"></script>
+  <script src="round.js?v=202611290641"></script>
+  <script src="deck-edit.js?v=202611290641"></script>
+  <script src="slide-edit.js?v=202611290641"></script>
+  <script src="ops.js?v=202611290641"></script>
+  <script src="surveys.js?v=202611290641"></script>
+  <script src="guide.js?v=202611290641"></script>
+  <script src="tour.js?v=202611290641"></script>
+  <script src="billing.js?v=202611290641"></script>
+  <script src="log.js?v=202611290641"></script>
+  <script src="seeds.js?v=202611290641"></script>
+  <script src="stats.js?v=202611290641"></script>
+  <script src="events.js?v=202611290641"></script>
+  <script src="invite.js?v=202611290641"></script>
+  <script src="materials.js?v=202611290641"></script>
+  <script src="talk.js?v=202611290641"></script>
+  <script src="ai.js?v=202611290641"></script>
+  <script src="learn.js?v=202611290641"></script>
+  <script src="me.js?v=202611290641"></script>
+  <script src="feed.js?v=202611290641"></script>
+  <script src="push.js?v=202611290641"></script>
+  <script src="admin.js?v=202611290641"></script>
+  <script src="../opening/intro.js?v=202611290641"></script>
   <script>App.start();</script>
 </body>
 </html>

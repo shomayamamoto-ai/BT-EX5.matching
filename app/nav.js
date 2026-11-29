@@ -21,6 +21,8 @@
     { id: "ops", label: "運営", href: `${base.pathname}#ops`, icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm16.5-5.9c2.9.4 5.5 2.4 5.5 4.9v1h-4.2c0-2.3-.5-4.3-1.3-5.9Z" },
   ];
   const NS = "http://www.w3.org/2000/svg";
+  // 地球の絵(公開ページへのリンク)
+  const SITE_ICON = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4Z";
   const TAB_GLYPH = { search: "search", log: "log", events: "calendar", present: "present", materials: "doc", board: "board", news: "news", ops: "one" };
   // 線のアイコン(assets/icons.js)があれば、ヘッダーの検索・ベルもそれにする
   const lineIcon = (name) => (typeof BtexIcons !== "undefined" && BtexIcons.has(name) ? BtexIcons.svg(name) : null);
@@ -113,6 +115,25 @@
       ss.append(sp);
       sr.append(lineIcon("search") || ss);
       nav.insertBefore(sr, nav.firstChild);
+    }
+    // 公開ページ(ログイン前に見られる BT-EX5 のご紹介)へ。ムービーの左に置く
+    if (!nav.querySelector(".hd-site-btn")) {
+      const site = document.createElement("a");
+      site.className = "hd-site-btn";
+      site.href = new URL("../about/", base).pathname;
+      site.setAttribute("aria-label", "公開ページ(ログイン前に見られる BT-EX5 のご紹介)を見る");
+      site.title = "公開ページ(ログイン前に見られる BT-EX5 のご紹介)";
+      const gs = document.createElementNS(NS, "svg");
+      gs.setAttribute("viewBox", "0 0 24 24");
+      gs.setAttribute("aria-hidden", "true");
+      const gp = document.createElementNS(NS, "path");
+      gp.setAttribute("d", SITE_ICON);
+      gs.append(gp);
+      const gl = document.createElement("span");
+      gl.textContent = "公開ページ";
+      site.append(gs, gl);
+      const movie = nav.querySelector(".op-movie-btn");
+      nav.insertBefore(site, movie || nav.querySelector(".nav-search + *") || null);
     }
     let bell = nav.querySelector(".nav-bell");
     if (!bell) {

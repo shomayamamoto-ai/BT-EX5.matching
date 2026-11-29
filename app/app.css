@@ -1092,10 +1092,16 @@ body.tabs-right .app-to-top { right: calc(var(--dock-w) + 22px); }
 .evd-pitch { margin-top: 10px; }
 /* スマホでは、ムービーのボタンは「▶」だけの丸いボタンにする(上の見出しが詰まらないように、画面の名前は下のタブでわかるので隠す) */
 @media (max-width: 480px) {
-  .app-top .op-movie-btn { width: 32px; height: 32px; padding: 0; justify-content: center; }
-  .app-top .op-movie-btn span { display: none; }
+  .app-top .op-movie-btn, .app-top .hd-site-btn { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .app-top .op-movie-btn span, .app-top .hd-site-btn span { display: none; }
   .app-top .app-title { visibility: hidden; }
   .app-top { gap: 8px; } /* 右はしの名前の丸が、早見表などのページと同じ位置(右から16px)に収まるように */
+}
+/* 「公開ページ」のボタンが入っても、右はしの名前の丸が画面からはみ出さないように(iPhone の 390〜430px の幅) */
+@media (max-width: 430px) {
+  .app-top { gap: 6px; }
+  .app-top .app-search-btn, .app-top .app-bell { width: 36px; height: 36px; }
+  .app-top .op-movie-btn, .app-top .hd-site-btn { width: 30px; height: 30px; }
 }
 /* 通知する内容 */
 .notify-kinds { display: grid; gap: 8px; margin: 4px 0 12px; }

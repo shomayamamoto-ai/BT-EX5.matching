@@ -49,8 +49,8 @@ body.has-app-tabs .ref-toast { bottom: calc(var(--app-tabs-h) + 18px + env(safe-
    (全体分析・名簿の管理はマイページからも開ける) */
 @media (max-width: 560px) {
   .ref-header-nav .ref-header-link { display: none; }
-  .ref-header-nav .op-movie-btn { width: 32px; height: 32px; padding: 0; justify-content: center; flex-shrink: 0; }
-  .ref-header-nav .op-movie-btn span { display: none; }
+  .ref-header-nav .op-movie-btn, .ref-header-nav .hd-site-btn { width: 32px; height: 32px; padding: 0; justify-content: center; flex-shrink: 0; }
+  .ref-header-nav .op-movie-btn span, .ref-header-nav .hd-site-btn span { display: none; }
   .ref-header-nav { gap: 8px; }
   /* ロゴの下の小さな説明文は省く(右の操作が画面からはみ出さないように) */
   .ref-header-inner .brand-sub { display: none; }
@@ -77,6 +77,13 @@ body.has-app-tabs .ref-toast { bottom: calc(var(--app-tabs-h) + 18px + env(safe-
 .ref-header .ref-header-inner { max-width: none; padding-left: 16px; padding-right: 16px; }
 /* 右上のボタンどうしの間をアプリの上の帯(10px)とそろえる */
 @media (min-width: 561px) { .ref-header .ref-header-nav { gap: 10px; } .ref-header .ref-header-link { padding: 0 6px; } }
+/* 「公開ページ」のボタンが入っても、右はしの名前の丸が画面からはみ出さないように(iPhone の 390〜430px の幅) */
+@media (max-width: 430px) {
+  .ref-header .ref-header-nav { gap: 6px; }
+  .ref-header .ref-header-inner { gap: 6px; }
+  .ref-header .nav-search, .ref-header .nav-bell { width: 36px; height: 36px; }
+  .ref-header-nav .op-movie-btn, .ref-header-nav .hd-site-btn { width: 30px; height: 30px; }
+}
 /* 記録のタブ(使えない方): 黒くして押せない */
 .app-tab.is-locked { color: #2a211d !important; cursor: not-allowed; }
 .app-tab.is-locked .app-tab-ind { background: #2a211d !important; color: #8d817b !important; box-shadow: none !important; }
