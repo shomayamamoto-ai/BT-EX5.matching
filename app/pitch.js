@@ -18,7 +18,7 @@
     const s = App.session;
     const me = App.memberById(s.memberId) || {};
     // プロフィールの文はそのまま全部使う(途中で切らない)。改行・空白はまとめ、文末の「。」は重ねない
-    const full = (t) => String(t || "").replace(/\s+/g, " ").trim().replace(/[。．.、,\s]+$/, "");
+    const full = (t) => App.plain(t || "").replace(/\s+/g, " ").trim().replace(/[。．.、,\s]+$/, "");
     return [
       `${me.company ? `${full(me.company)}の` : ""}${s.displayName}です。`,
       me.business ? `${full(me.business)}をしています。` : "(どんな仕事をしているか)",

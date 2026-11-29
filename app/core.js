@@ -433,7 +433,7 @@ const App = (function () {
     }
     const res = await call(action, payload);
     if (res.success) {
-      if (readOnly) { if (action !== "getDeckImage") cachePut(key, res.data); } // スライドの写真は大きいので、端末には控えない
+      if (readOnly) { if (!/^get(DeckImage|MemberImage)$/.test(action)) cachePut(key, res.data); } // スライドの写真・プロフィールの画像は大きいので、端末には控えない
       else if (!/^(logout|heartbeat|ping)/.test(action)) cacheClear();
     }
     if (!res.success) {
@@ -597,6 +597,8 @@ const App = (function () {
   let members = [];
   let session = null;
   const memberById = (id) => members.find((m) => m.id === id);
+  // 《強調》などの飾りの印を外したふつうの文(アプリの画面とコピーする文は、飾りを出さないため)
+  const plain = (t) => (typeof refPlain === "function" ? refPlain(t) : String(t === undefined || t === null ? "" : t));
 
   // メンバーを選ぶ(名前・会社・事業で絞り込み)。multiple なら複数選べる
   // 最近えらんだ相手(この端末・ログインした人ごと。新しい順に8人まで)
@@ -1245,6 +1247,7 @@ const App = (function () {
     views, go, route, setBadges, start,
     get members() { return members; },
     memberById,
+    plain,
     get session() { return session; },
     get current() { return current; },
     isAdmin: () => !!(session && session.user && session.user.isAdmin),

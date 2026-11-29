@@ -1602,3 +1602,17 @@ a.ref-btn { display: inline-flex; align-items: center; justify-content: center; 
   .mv.is-zoom .mv-img { width: 260%; }
 }
 @media (prefers-reduced-motion: reduce) { .mv { animation: none; } }
+
+/* プロフィールの長い文の「かざり」: 《強調》は赤い太字、【見出し】は太字(referral/data.js の refRichHtml) */
+.rt-em { font-style: normal; font-weight: 800; color: #c0392b; }
+.rt-h { font-weight: 800; color: inherit; }
+
+/* プロフィールの画像(本人が入れたチラシ・作品など)。押すと大きく見る */
+.md-gallery[hidden] { display: none; }
+.md-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.md-gal-item { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f6efe9; cursor: zoom-in; }
+.md-gal-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.2s ease; }
+.md-gal-item:hover img { transform: scale(1.04); }
+.md-gal-item span { display: grid; place-items: center; height: 100%; font-size: 12px; font-weight: 700; color: var(--text-light); }
+.md-gal-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mv-btn[hidden] { display: none !important; }

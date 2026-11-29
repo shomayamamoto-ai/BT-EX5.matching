@@ -78,7 +78,7 @@
         if (!words.length) { App.fill(results, h("p", { class: "srch-hint" }, "メンバー(名前・会社・事業・求める紹介)・掲示板・定例会をまとめて探します。")); return; }
         const match = (text) => { const t = norm(text); return words.every((w) => t.includes(w)); };
         const mem = App.members.filter((m) => match([m.name, m.company, m.category, m.business, m.wants, (m.triggers || []).join(" "), m.team].join(" "))).slice(0, 10)
-          .map((m) => row(App.profileHref(m.id, "home"), App.avatar(m.name), m.name, snippet([m.company, m.business, m.wants, (m.triggers || []).join(" ")].filter(Boolean).join(" ・ "), words)));
+          .map((m) => row(App.profileHref(m.id, "home"), App.avatar(m.name), m.name, snippet(App.plain([m.company, m.business, m.wants, (m.triggers || []).join(" ")].filter(Boolean).join(" ・ ")), words)));
         const posts = data ? data.posts.filter((p) => match([p.body, p.byName, p.cat, ...(p.comments || []).map((c) => c.body)].join(" "))).slice(0, 8)
           .map((p) => row(`#board?post=${p.id}`, h("span", { class: "srch-ico" }, App.glyph("post")), `${p.byName}さん ・ ${p.cat}`, snippet(p.body, words))) : [];
         const evs = data ? data.events.filter((e) => match([e.title, e.place, e.body, e.agenda, e.date].join(" "))).slice(0, 6)

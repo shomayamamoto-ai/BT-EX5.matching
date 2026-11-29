@@ -18,6 +18,8 @@
   }
 
   const labelOf = (list, id) => (list.find((x) => x.id === id) || {}).label || "";
+  // 長い文の「かざり」(《強調》・【見出し】)を目立たせる(referral/data.js の refRichHtml。無ければ文字のまま)
+  const rich = (t) => (typeof refRichHtml === "function" ? refRichHtml(t) : escapeHtml(t));
 
   // ---------- 状態 ----------
   const filter = { category: "all", area: "all", search: "", topic: "all", offer: false, fav: false };
@@ -75,16 +77,16 @@
         lines.push(`「${sc.topicHits.map((t) => labelOf(TOPICS, t)).join("・")}」のお話をされていたので、ぴったりだと思いご紹介します。`);
       }
       if (m.offer) lines.push(`BT-EX5のメンバーからの紹介特典:${m.offer}`);
-      lines.push("", "以下、ご本人の自己紹介です。", "", m.selfIntro, "", "ぜひ一度お話ししてみてください。");
+      lines.push("", "以下、ご本人の自己紹介です。", "", refPlain(m.selfIntro), "", "ぜひ一度お話ししてみてください。");
       return lines.join("\n");
     }
-    if (m.business) lines.push(m.business);
+    if (m.business) lines.push(refPlain(m.business));
     lines.push("");
     if (sc && sc.topicHits.length) {
       const talk = sc.topicHits.map((t) => labelOf(TOPICS, t)).join("・");
       lines.push(`「${talk}」のお話をされていたので、ぴったりだと思いご紹介します。`);
     }
-    if (m.wants) lines.push(`${m.name}さんは「${m.wants}」とのつながりを求めています。`);
+    if (m.wants) lines.push(`${m.name}さんは「${refPlain(m.wants)}」とのつながりを求めています。`);
     else if ((m.wantsRank || []).length) lines.push(`${m.name}さんは「${m.wantsRank[0]}」とのつながりを求めています。`);
     if (m.offer) lines.push(`BT-EX5のメンバーからの紹介特典:${m.offer}`);
     const range = [];
@@ -105,7 +107,7 @@
       lines.push("", `${i + 1}. ${m.name}さん${m.company ? `(${m.company})` : ""}`);
       const tags = mainTags(m, 4, sc && sc.topicHits);
       if (tags.length) lines.push(`   できること:${tags.join("・")}`);
-      if (m.business) lines.push(`   ${shortText(m.business, 70)}`);
+      if (m.business) lines.push(`   ${shortText(refPlain(m.business), 70)}`);
       if (m.offer) lines.push(`   紹介特典:${m.offer}`);
     });
     lines.push("", "気になる方がいれば、おつなぎします。");
@@ -269,15 +271,15 @@
         </div>
         <div class="ref-col ref-col-business">
           <p class="ref-label">事業内容</p>
-          <p class="ref-business${m.business ? clamp : " ref-muted"}">${m.business ? escapeHtml(m.business) : blank(m)}</p>
-          ${m.customers ? `<p class="ref-customers${clamp}"><span>主なお客様</span>${escapeHtml(m.customers)}</p>` : ""}
+          <p class="ref-business${m.business ? clamp : " ref-muted"}">${m.business ? rich(m.business) : blank(m)}</p>
+          ${m.customers ? `<p class="ref-customers${clamp}"><span>主なお客様</span>${rich(m.customers)}</p>` : ""}
           ${m.offer ? `<p class="ref-offer"><span>紹介特典</span>${escapeHtml(m.offer)}</p>` : ""}
           ${m.note ? `<p class="ref-note">${escapeHtml(m.note)}</p>` : ""}
         </div>
         <div class="ref-col ref-col-wants">
           <p class="ref-label">求める紹介</p>
           ${rankHtml(m)}
-          ${m.wants || !(m.wantsRank || []).length ? `<p class="ref-wants${m.wants ? clamp : " ref-muted"}">${m.wants ? escapeHtml(m.wants) : blank(m)}</p>` : ""}
+          ${m.wants || !(m.wantsRank || []).length ? `<p class="ref-wants${m.wants ? clamp : " ref-muted"}">${m.wants ? rich(m.wants) : blank(m)}</p>` : ""}
           <div class="ref-triggers">${triggerHtml}</div>
         </div>
         <div class="ref-col ref-col-range${!m.face && (!m.online || m.online === "unknown") && m.id !== myMemberId ? " is-empty" : ""}">
@@ -349,7 +351,7 @@
     const webs = links.filter((l) => linkType(l.type).kind === "web");
     const contacts = links.filter((l) => linkType(l.type).kind === "contact");
     const section = (title, body) => `<section class="md-sec"><h3>${title}</h3>${body}</section>`;
-    const text = (v, empty = "まだ入力されていません") => (v ? `<p>${escapeHtml(v)}</p>` : `<p class="ref-muted">${empty}</p>`);
+    const text = (v, empty = "まだ入力されていません") => (v ? `<p>${rich(v)}</p>` : `<p class="ref-muted">${empty}</p>`);
     const range = [m.face ? `対面:${m.face}` : "", m.online && m.online !== "unknown" ? `オンライン:${ONLINE_LABELS[m.online]}` : ""].filter(Boolean).join(" / ");
     return `
       <header class="md-head${memberPhoto(m.id) ? " has-photo" : ""}">
@@ -370,11 +372,12 @@
           ${l.cover ? `<img src="${escapeHtml(linkHref(l.cover))}" alt="" loading="lazy" width="960" height="540">` : ""}
           <span class="md-material-bar"><span>${escapeHtml(l.label || linkType(l.type).label)}</span><span class="md-material-open">${viewKind(l.url) ? "大きく見る ⤢" : "開く ↗"}</span></span>
         </a>`).join("")) : ""}
+      <section class="md-sec md-gallery" data-gallery="${escapeHtml(m.id)}" hidden><h3>画像</h3><div class="md-gal"></div></section>
       ${webs.length || contacts.length ? section("SNS・リンク", `<div class="md-sns-row">${[...webs.filter((l) => l.type === "website"), ...contacts, ...webs.filter((l) => l.type !== "website")].map(snsPill).join("")}</div>`) : ""}
       ${m.id === myMemberId ? `<p class="md-self-edit"><a class="ref-btn is-main" href="../profile/">自分の情報を編集する</a><a class="ref-btn ghost" href="../profile/#pfLinks">ホームページ・SNS を追加・変更</a>${links.length ? "" : `<small>資料・リンクはまだ登録されていません。</small>`}</p>` : ""}
       ${m.offer ? `<section class="md-sec md-offer"><h3>BT-EX5 メンバーからの紹介特典</h3><p>${escapeHtml(m.offer)}</p></section>` : ""}
       ${section("事業内容", text(m.business))}
-      ${m.selfIntro ? `<details class="md-sec md-intro"><summary>自己紹介(紹介文に入る文章)</summary><p class="md-intro-text">${escapeHtml(m.selfIntro)}</p></details>` : ""}
+      ${m.selfIntro ? `<details class="md-sec md-intro"><summary>自己紹介(紹介文に入る文章)</summary><p class="md-intro-text">${rich(m.selfIntro)}</p></details>` : ""}
       ${m.customers ? section("主なお客様", text(m.customers)) : ""}
       ${(m.wantsRank || []).length ? section("欲しい紹介 ランキング", rankHtml(m)) : ""}
       ${section("求める紹介", text(m.wants))}
@@ -403,7 +406,7 @@
   function sheetSection(m) {
     const rows = [["強み・選ばれる理由", m.strengths], ["紹介するときのひとこと", m.pitch], ["紹介の注意点・NG", m.ng], ["いまの目標", m.goals], ["人柄", m.personal]].filter((r) => r[1]);
     if (!rows.length) return "";
-    return `<section class="md-sec md-sheet"><h3>1on1シート</h3><dl>${rows.map((r) => `<dt>${r[0]}</dt><dd>${escapeHtml(r[1])}</dd>`).join("")}</dl></section>`;
+    return `<section class="md-sec md-sheet"><h3>1on1シート</h3><dl>${rows.map((r) => `<dt>${r[0]}</dt><dd>${rich(r[1])}</dd>`).join("")}</dl></section>`;
   }
 
   // この人と紹介し合えそうな人(詳細画面)
@@ -583,8 +586,19 @@
     const m = members.find((x) => x.id === memberId);
     if (!m) return false;
     const list = (m.links || []).filter((l) => linkType(l.type).kind === "material");
-    const items = list.map((l, i) => ({ l, i, kind: viewKind(l.url) })).filter((x) => x.kind);
-    let cur = Math.max(0, items.findIndex((x) => x.i === at));
+    const items = list.map((l, i) => ({ i, kind: viewKind(l.url), label: l.label || linkType(l.type).label, href: linkHref(l.url) })).filter((x) => x.kind);
+    return showViewer(`${m.name}さんの資料`, items, Math.max(0, items.findIndex((x) => x.i === at)), "資料");
+  }
+  // プロフィールの画像(本人が入れたチラシ・作品など)を大きく見る
+  function openGallery(memberId, at) {
+    const m = members.find((x) => x.id === memberId);
+    const g = galCache[memberId];
+    if (!g || !g.images.length) return false;
+    const items = g.images.map((im, i) => ({ i, kind: "img", label: im.label || "画像", thumb: im.thumb || "", load: () => galImage(memberId, im.id) }));
+    return showViewer(`${m ? m.name : ""}さんの画像`, items, Math.max(0, Math.min(items.length - 1, at)), "画像");
+  }
+  function showViewer(title, items, start, noun) {
+    let cur = start;
     let job = { stop: true };
     if (!items.length) return false;
     closeViewer();
@@ -592,7 +606,7 @@
     wrap.className = "mv";
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
-    wrap.setAttribute("aria-label", `${m.name}さんの資料`);
+    wrap.setAttribute("aria-label", title);
     wrap.innerHTML = `
       <div class="mv-bar">
         <p class="mv-title"><b></b><span class="mv-count"></span></p>
@@ -603,26 +617,39 @@
         </div>
       </div>
       <div class="mv-stage"></div>
-      ${items.length > 1 ? `<button type="button" class="mv-nav is-prev" aria-label="前の資料">‹</button><button type="button" class="mv-nav is-next" aria-label="次の資料">›</button>` : ""}
+      ${items.length > 1 ? `<button type="button" class="mv-nav is-prev" aria-label="前の${noun}">‹</button><button type="button" class="mv-nav is-next" aria-label="次の${noun}">›</button>` : ""}
       <p class="mv-hint"></p>`;
     const stage = wrap.querySelector(".mv-stage");
     const show = (k) => {
       job.stop = true; if (job.doc) { try { job.doc.destroy(); } catch { /* noop */ } }
       cur = (k + items.length) % items.length;
-      const it = items[cur], href = linkHref(it.l.url);
-      wrap.querySelector(".mv-title b").textContent = it.l.label || linkType(it.l.type).label;
+      const it = items[cur], href = it.href || "";
+      wrap.querySelector(".mv-title b").textContent = it.label;
       wrap.querySelector(".mv-count").textContent = items.length > 1 ? `${cur + 1} / ${items.length}` : "";
-      wrap.querySelector(".mv-open").href = href;
+      // 新しいタブで開けるのは、URL のある資料だけ(プロフィールの画像は、この画面で見る)
+      const openA = wrap.querySelector(".mv-open");
+      openA.hidden = !href;
+      if (href) openA.href = href; else openA.removeAttribute("href");
       wrap.classList.remove("is-zoom");
       stage.scrollTop = 0; stage.scrollLeft = 0;
       if (it.kind === "img") {
         const img = document.createElement("img");
         img.className = "mv-img";
-        img.alt = it.l.label || "";
+        img.alt = it.label || "";
         img.decoding = "async";
-        img.src = href;
-        stage.replaceChildren(img);
-        wrap.querySelector(".mv-hint").textContent = canHover() ? "画像を押すと拡大・もう一度押すと元に戻ります。← → で前後の資料、Esc でとじる" : "画像を押すと拡大します。左右になぞると前後の資料へ";
+        if (it.load) {
+          // プロフィールの画像は、届くまで「読みこんでいます」を出す
+          const state = document.createElement("p");
+          state.className = "mv-state";
+          state.textContent = "画像を読みこんでいます…";
+          stage.replaceChildren(state);
+          const my = job = { stop: false };
+          it.load().then((d) => {
+            if (my.stop) return;
+            if (d) { img.src = d; stage.replaceChildren(img); } else state.textContent = "画像を読みこめませんでした。時間をおいて、もう一度お試しください。";
+          });
+        } else { img.src = href; stage.replaceChildren(img); }
+        wrap.querySelector(".mv-hint").textContent = canHover() ? `画像を押すと拡大・もう一度押すと元に戻ります。← → で前後の${noun}、Esc でとじる` : `画像を押すと拡大します。左右になぞると前後の${noun}へ`;
       } else {
         const pages = document.createElement("div");
         pages.className = "mv-pages";
@@ -643,7 +670,7 @@
           if (canHover()) {
             const fr = document.createElement("iframe");
             fr.className = "mv-pdf";
-            fr.title = it.l.label || "資料";
+            fr.title = it.label || "資料";
             fr.src = href;
             stage.replaceChildren(fr);
             hint.textContent = "PDF のページは、資料の中でスクロールして送れます。Esc でとじる";
@@ -728,11 +755,43 @@
   }
   function closeViewer() { if (viewer) { const v = viewer; viewer = null; v.close(); } }
 
+  // ---------- プロフィールの画像(本人が「プロフィールを編集」で入れたチラシ・作品など) ----------
+  // 詳細を開いたときに一覧(小さな版つき)を読み、押すと元の大きさの画像を取りに行く
+  const galCache = {}, galFull = {};
+  async function loadGallery(memberId) {
+    if (typeof AuthApi === "undefined" || !AuthApi.call) return;
+    let g = galCache[memberId];
+    if (!g || Date.now() - g.at > 60 * 1000) {
+      let r = null;
+      try { r = await AuthApi.call("getMemberImages", { memberId }); } catch { r = null; }
+      if (!r || !r.success) return; // 共有サーバーが古いときなどは、画像の欄を出さない
+      g = galCache[memberId] = { at: Date.now(), images: r.data.images || [] };
+    }
+    const sec = document.querySelector(`#detailBody [data-gallery="${CSS.escape(memberId)}"]`);
+    if (!sec || !g.images.length) return;
+    sec.querySelector(".md-gal").innerHTML = g.images.map((im, i) => `
+      <button type="button" class="md-gal-item" data-gal="${escapeHtml(memberId)}" data-gal-at="${i}" aria-label="${i + 1}枚目の画像を大きく見る${im.label ? `(${escapeHtml(im.label)})` : ""}">
+        ${im.thumb ? `<img src="${escapeHtml(im.thumb)}" alt="" loading="lazy" decoding="async">` : `<span>画像 ${i + 1}</span>`}
+      </button>`).join("");
+    sec.hidden = false;
+  }
+  function galImage(memberId, id) {
+    const key = `${memberId}:${id}`;
+    if (!galFull[key]) {
+      galFull[key] = AuthApi.call("getMemberImage", { memberId, id })
+        .then((r) => (r.success && r.data && r.data.data) || "")
+        .catch(() => "")
+        .then((d) => { if (!d) delete galFull[key]; return d; });
+    }
+    return galFull[key];
+  }
+
   function openDetail(id) {
     const m = members.find((x) => x.id === id);
     if (!m) return;
     detailReturnFocus = document.activeElement;
     $("#detailBody").innerHTML = backLink() + detailHtml(m);
+    loadGallery(m.id);
     $("#detailOverlay").hidden = false;
     $("#detailOverlay").scrollTop = 0;
     document.body.style.overflow = "hidden";
@@ -1130,7 +1189,7 @@
     const lines = ["【ご紹介】", `ご相談の内容(${answers.consult.groups.map((g) => g.label).join("、")})に合わせて、BT-EX5のメンバーをご紹介します。`];
     lastTeam.forEach((x) => {
       lines.push("", `■ ${x.group.label}:${x.m.name}さん${x.m.company ? `(${x.m.company})` : ""}`);
-      if (x.m.business) lines.push(`   ${shortText(x.m.business, 70)}`);
+      if (x.m.business) lines.push(`   ${shortText(refPlain(x.m.business), 70)}`);
       if (x.m.offer) lines.push(`   紹介特典:${x.m.offer}`);
     });
     lines.push("", "それぞれおつなぎできますので、気になる方を教えてください。");
@@ -1443,6 +1502,8 @@
     }
 
     // 資料を大きく見る(写真・PDF)。ほかの資料・リンクは今までどおり新しいタブで開く
+    const galBtn = t.closest("[data-gal]");
+    if (galBtn) { openGallery(galBtn.dataset.gal, Number(galBtn.dataset.galAt)); return; }
     const viewLink = t.closest("[data-view]");
     if (viewLink && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) {
       if (openViewer(viewLink.dataset.view, Number(viewLink.dataset.viewAt))) { e.preventDefault(); return; }
@@ -1602,6 +1663,17 @@
         renderPartners();
         renderChips();
         renderList();
+        // 開いている詳細も、新しい内容で描き直す(プロフィールを直した直後に開いたときなど)。メモを書いている途中なら、そのまま
+        const memoTa = $("#memoText");
+        const openM = memoTa && !$("#detailOverlay").hidden && !viewer && document.activeElement !== memoTa ? members.find((x) => x.id === memoTa.dataset.memo) : null;
+        if (openM) {
+          const memoVal = memoTa.value, top = $("#detailOverlay").scrollTop;
+          $("#detailBody").innerHTML = backLink() + detailHtml(openM);
+          const again = $("#memoText");
+          if (again) again.value = memoVal;
+          loadGallery(openM.id);
+          $("#detailOverlay").scrollTop = top;
+        }
       });
     } else {
       const res = await fresh;

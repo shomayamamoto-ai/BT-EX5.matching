@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <title>プロフィール | BT-EX5</title>
+  <title>プロフィールを編集 | BT-EX5</title>
   <style>html.guard-pending body { visibility: hidden; } html.guard-pending::after { content: "読み込み中…"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 15px sans-serif; color: #8f8173; background: #f6f2ea; }</style>
-  <link rel="icon" type="image/svg+xml" href="../assets/bt-ex5-mark.svg?v=202611290605">
+  <link rel="icon" type="image/svg+xml" href="../assets/bt-ex5-mark.svg?v=202611290626">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <meta name="theme-color" content="#faf6f4">
@@ -15,17 +15,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-  <link rel="stylesheet" href="../referral/referral.css?v=202611290605">
-  <link rel="stylesheet" href="../admin/admin.css?v=202611290605">
-  <link rel="stylesheet" href="profile.css?v=202611290605">
-  <link rel="stylesheet" href="../opening/intro.css?v=202611290605">
-  <link rel="stylesheet" href="../app/nav.css?v=202611290605">
-  <link rel="stylesheet" href="../app/tab-dock.css?v=202611290605">
-  <link rel="stylesheet" href="../assets/lux.css?v=202611290605">
-  <link rel="stylesheet" href="../assets/soft.css?v=202611290605" data-theme="soft">
-  <script src="../assets/theme.js?v=202611290605"></script>
-  <script src="../assets/ime-guard.js?v=202611290605"></script>
-  <script src="../assets/text-size.js?v=202611290605"></script>
+  <link rel="stylesheet" href="../referral/referral.css?v=202611290626">
+  <link rel="stylesheet" href="../admin/admin.css?v=202611290626">
+  <link rel="stylesheet" href="profile.css?v=202611290626">
+  <link rel="stylesheet" href="../opening/intro.css?v=202611290626">
+  <link rel="stylesheet" href="../app/nav.css?v=202611290626">
+  <link rel="stylesheet" href="../app/tab-dock.css?v=202611290626">
+  <link rel="stylesheet" href="../assets/lux.css?v=202611290626">
+  <link rel="stylesheet" href="../assets/soft.css?v=202611290626" data-theme="soft">
+  <script src="../assets/theme.js?v=202611290626"></script>
+  <script src="../assets/ime-guard.js?v=202611290626"></script>
+  <script src="../assets/text-size.js?v=202611290626"></script>
 </head>
 <body>
 
@@ -41,16 +41,19 @@
     </div>
   </header>
 
-  <main class="ref-main prof-main">
-    <section class="ref-intro">
-      <p class="ref-eyebrow">プロフィール</p>
-      <h1 class="ref-title" data-en="Profile"><span id="profName"></span>さんのプロフィール</h1>
-      <p class="ref-lead">ここに書いた内容が紹介先早見表と紹介診断に使われます。「求める紹介」と「活動範囲」が具体的なほど、紹介が届きやすくなります。</p>
-    </section>
+  <main class="ref-main prof-main pe-main">
+    <header class="pe-head">
+      <div class="pe-head-text">
+        <p class="ref-eyebrow">プロフィール</p>
+        <h1 class="pe-title" data-en="Profile">プロフィールを編集</h1>
+        <p class="pe-lead"><b id="profName"></b>さんの、早見表・紹介文・定例会のスライドに使われる内容を変更します。</p>
+      </div>
+      <a class="pe-back" href="../app/#me">← マイページへ戻る</a>
+    </header>
 
     <p class="prof-send-note" id="profSendNote" hidden>お試し版:ここで保存した内容は<b>この端末の中だけ</b>にあります。入力したら、ページの下の「<a href="#profSend">運営に送る</a>」で送ってください。</p>
 
-    <section class="prof-progress" aria-live="polite">
+    <section class="pe-card prof-progress" aria-live="polite">
       <div class="prof-progress-head">
         <span>記入状況</span>
         <strong id="profPercent">0%</strong>
@@ -61,26 +64,75 @@
     </section>
 
     <nav class="prof-jump" aria-label="入力する項目へ移動">
-      <a href="#pfBasic">基本情報</a><a href="#pfContent">早見表の内容</a><a href="#pfSheet">1on1シート</a><a href="#pfRange">活動範囲</a><a href="#pfLinks">資料・リンク</a><a href="#pfDiag">できること</a>
+      <a href="#pfBasic">基本情報</a><a href="#pfContent">事業・活動情報</a><a href="#pfSheet">1on1シート</a><a href="#pfRange">活動範囲</a><a href="#pfLinks">SNS・リンク</a><a href="#pfImages">画像</a><a href="#pfDiag">紹介診断</a><a href="#pfAccount">アカウント</a>
     </nav>
 
-    <form id="profileForm" class="prof-form" novalidate>
-      <fieldset class="adm-group" id="pfBasic">
-        <legend>基本情報</legend>
-        <div class="adm-grid">
-          <label class="adm-field">会社名・肩書き<input type="text" name="company" maxlength="200"></label>
-          <label class="adm-field">業種<select name="category" id="fCategory"></select></label>
-          <label class="adm-field">拠点<select name="base" id="fBase"></select></label>
+    <form id="profileForm" class="prof-form pe-form" novalidate>
+      <section class="pe-card" id="pfBasic" aria-labelledby="pfBasicTtl">
+        <h2 class="pe-card-title" id="pfBasicTtl">基本情報</h2>
+        <div class="pe-field is-full">
+          <label class="pe-label" for="pfUrl">プロフィールページのURL</label>
+          <div class="pe-url">
+            <input type="text" id="pfUrl" readonly>
+            <button type="button" class="pe-mini" id="pfUrlCopy">コピー</button>
+            <a class="pe-mini" id="pfUrlOpen" href="../referral/" target="_blank" rel="noopener">開く</a>
+          </div>
+          <p class="pe-hint">メンバーは、このURLからあなたのプロフィール(早見表の詳細)を見られます。見られるのはログインしたメンバーだけです。</p>
         </div>
-        <p class="prof-hint">お名前と所属チームの変更は運営者にご連絡ください。</p>
-      </fieldset>
+        <div class="pe-grid">
+          <div class="pe-field">
+            <span class="pe-label">顔写真</span>
+            <div class="pe-photo">
+              <span class="pe-avatar" id="pfAvatar" aria-hidden="true"></span>
+              <div class="pe-photo-side">
+                <div class="pe-btns">
+                  <button type="button" class="pe-mini is-main" id="pfPhotoPick">写真を変更</button>
+                  <button type="button" class="pe-mini" id="pfPhotoRemove" hidden>外す</button>
+                </div>
+                <p class="pe-hint">早見表・定例会のスライドに出ます。縦長(3:4)に自動で切り抜きます。顔が上のほうにある写真がおすすめです。押すとすぐに入れかわります。</p>
+              </div>
+            </div>
+          </div>
+          <label class="pe-field"><span class="pe-label">会社名・肩書き<b class="pe-req" aria-hidden="true">*</b></span>
+            <input type="text" name="company" maxlength="200" placeholder="例: 〇〇株式会社 代表/〇〇コンサルタント">
+            <span class="pe-hint">早見表の名前の下・定例会のスライドに出ます。</span></label>
+          <label class="pe-field"><span class="pe-label">お名前</span>
+            <input type="text" id="pfName" readonly>
+            <span class="pe-hint">お名前の変更は、運営にご連絡ください。</span></label>
+          <label class="pe-field"><span class="pe-label">フリガナ</span>
+            <input type="text" name="kana" maxlength="40" placeholder="例: ヤマモトショウマ" autocomplete="off">
+            <span class="pe-hint">カタカナで。検索と、定例会のスライド(お名前の下)に使います。</span></label>
+          <label class="pe-field"><span class="pe-label">業種<b class="pe-req" aria-hidden="true">*</b></span>
+            <select name="category" id="fCategory"></select>
+            <span class="pe-hint">早見表の業種の絞り込みに使います。</span></label>
+          <label class="pe-field"><span class="pe-label">拠点</span>
+            <select name="base" id="fBase"></select></label>
+        </div>
+      </section>
 
-      <fieldset class="adm-group" id="pfContent">
-        <legend>早見表に載せる内容</legend>
-        <label class="adm-field">事業内容<span class="prof-hint">取り扱っている商品・サービスを書いてください。</span><textarea name="business" rows="5" maxlength="2000"></textarea></label>
-        <label class="adm-field">主なお客様<span class="prof-hint">どんな方がお客様になっていますか。</span><textarea name="customers" rows="2" maxlength="400"></textarea></label>
-        <label class="adm-field">求める紹介<span class="prof-hint">「〇〇で困っている△△の経営者」のように、紹介してほしい相手を具体的に。</span><textarea name="wants" rows="3" maxlength="400"></textarea></label>
-        <div class="adm-field prof-rank" id="pfRank"><span class="prof-rank-ttl">欲しい紹介 ランキング(1位〜5位)</span><span class="prof-hint">いちばん欲しい紹介から順に、5つまで。早見表・プロフィール・定例会のスライド・紹介を記録する画面に順位つきで出ます。</span>
+      <section class="pe-card" id="pfContent" aria-labelledby="pfContentTtl">
+        <h2 class="pe-card-title" id="pfContentTtl">事業・活動情報</h2>
+        <div class="pe-field is-full">
+          <span class="pe-label">所属</span>
+          <div class="pe-chips" id="pfUnit"></div>
+          <p class="pe-hint">所属とチームの変更は、運営にご連絡ください。</p>
+        </div>
+        <div class="pe-field is-full">
+          <label class="pe-label" for="pfBusiness">事業内容(取扱商品・サービス)<b class="pe-req" aria-hidden="true">*</b></label>
+          <p class="pe-hint">取り扱っている商品・サービスを書いてください。文字を選んで下のボタンを押すと、赤い太字の強調・見出しにできます。</p>
+          <textarea id="pfBusiness" name="business" rows="9" maxlength="2000" data-rich></textarea>
+        </div>
+        <div class="pe-field is-full">
+          <label class="pe-label" for="pfCustomers">主なお客様(対象顧客像)</label>
+          <p class="pe-hint">どんな方がお客様になっていますか。</p>
+          <textarea id="pfCustomers" name="customers" rows="3" maxlength="400" data-rich></textarea>
+        </div>
+        <div class="pe-field is-full">
+          <label class="pe-label" for="pfWants">求める紹介<b class="pe-req" aria-hidden="true">*</b></label>
+          <p class="pe-hint">「〇〇で困っている△△の経営者」のように、紹介してほしい相手を具体的に。</p>
+          <textarea id="pfWants" name="wants" rows="4" maxlength="400" data-rich></textarea>
+        </div>
+        <div class="pe-field is-full prof-rank" id="pfRank"><span class="pe-label prof-rank-ttl">欲しい紹介 ランキング(1位〜5位)</span><span class="pe-hint">いちばん欲しい紹介から順に、5つまで。早見表・プロフィール・定例会のスライド・紹介を記録する画面に順位つきで出ます。</span>
           <ol class="prof-rank-list">
             <li><label><b>1位</b><input type="text" name="wantsRank1" maxlength="60" placeholder="例: 飲食店の開業を考えている方"></label></li>
             <li><label><b>2位</b><input type="text" name="wantsRank2" maxlength="60"></label></li>
@@ -89,32 +141,48 @@
             <li><label><b>5位</b><input type="text" name="wantsRank5" maxlength="60"></label></li>
           </ol>
         </div>
-        <label class="adm-field">自己紹介文<span class="prof-hint">メンバーがあなたを紹介するときに「紹介文をコピー」で送られる文章です。普段使っている自己紹介をそのまま貼り付けてください。空欄なら、事業内容などから自動で作ります。</span><textarea name="selfIntro" rows="8" maxlength="3000"></textarea></label>
-        <label class="adm-field">こんな話が出たら(1行に1つ)<span class="prof-hint">会話でこの言葉が出たら自分を思い出してほしい、というキーワードです。</span><textarea name="triggers" rows="4" aria-describedby="trigCount"></textarea><span class="prof-count" id="trigCount" aria-live="polite"></span></label>
-        <label class="adm-field">紹介特典<span class="prof-hint">BT-EX5のメンバーから紹介されたお客様への特典です。例:初回相談無料、初回10%オフ、無料診断。紹介文にも入るので、紹介されたお客様が動きやすくなります。</span><textarea name="offer" rows="2" maxlength="120"></textarea></label>
-        <label class="adm-field">補足(料金・返信の早さなど)<textarea name="note" rows="2" maxlength="300"></textarea></label>
-      </fieldset>
-
-      <fieldset class="adm-group" id="pfSheet">
-        <legend>1on1シート(人柄と、紹介のコツ)</legend>
-        <p class="prof-hint">1on1 の前に相手が読む内容です。メンバーがあなたを紹介するときの「ひとこと」にも使われます。</p>
-        <label class="adm-field">強み・選ばれる理由<span class="prof-hint">同業の中で、あなたが選ばれる理由は?</span><textarea name="strengths" rows="3" maxlength="400"></textarea></label>
-        <label class="adm-field">紹介するときのひとこと<span class="prof-hint">例:「HPで問い合わせを増やしたいなら、まず〇〇さんに聞いてみて」</span><textarea name="pitch" rows="2" maxlength="200"></textarea></label>
-        <label class="adm-field">紹介の注意点・NG<span class="prof-hint">例:個人のお客様は受けていません / 新潟県外は対応できません</span><textarea name="ng" rows="2" maxlength="300"></textarea></label>
-        <label class="adm-field">いまの目標<span class="prof-hint">例:今年中に県央エリアの取引先を10社増やす</span><textarea name="goals" rows="2" maxlength="300"></textarea></label>
-        <label class="adm-field">人柄(出身・趣味・家族・好きなこと)<span class="prof-hint">共通点が見つかると、つながりが深まります。</span><textarea name="personal" rows="3" maxlength="400"></textarea></label>
-      </fieldset>
-
-      <fieldset class="adm-group" id="pfRange">
-        <legend>活動範囲</legend>
-        <p class="adm-sub">活動範囲(対面で会えるところ)</p>
-        <div class="adm-checks">
-          <label><input type="checkbox" name="faceAreas" value="niigata"> 新潟で対面可</label>
-          <label><input type="checkbox" name="faceAreas" value="tokyo"> 東京・関東で対面可</label>
+        <div class="pe-field is-full">
+          <label class="pe-label" for="pfSelfIntro">自己紹介文</label>
+          <p class="pe-hint">メンバーがあなたを紹介するときに「紹介文をコピー」で送られる文章です。普段使っている自己紹介をそのまま貼り付けてください。空欄なら、事業内容などから自動で作ります。</p>
+          <textarea id="pfSelfIntro" name="selfIntro" rows="12" maxlength="3000" data-rich></textarea>
         </div>
-        <div class="adm-grid">
-          <label class="adm-field">対面の表記(例:新潟市内・県央)<input type="text" name="face" maxlength="60"></label>
-          <label class="adm-field">オンライン
+        <label class="pe-field is-full"><span class="pe-label">こんな話が出たら(1行に1つ)</span>
+          <span class="pe-hint">会話でこの言葉が出たら自分を思い出してほしい、というキーワードです。</span>
+          <textarea name="triggers" rows="6" aria-describedby="trigCount"></textarea><span class="prof-count" id="trigCount" aria-live="polite"></span></label>
+        <div class="pe-grid">
+          <label class="pe-field"><span class="pe-label">紹介特典</span>
+            <span class="pe-hint">BT-EX5 のメンバーから紹介されたお客様への特典です(例: 初回相談無料・初回10%オフ)。紹介文にも入ります。</span>
+            <textarea name="offer" rows="3" maxlength="120"></textarea></label>
+          <label class="pe-field"><span class="pe-label">補足(料金・返信の早さなど)</span>
+            <span class="pe-hint">例: 相談・見積もり無料、48時間以内に返信。</span>
+            <textarea name="note" rows="3" maxlength="300"></textarea></label>
+        </div>
+      </section>
+
+      <section class="pe-card" id="pfSheet" aria-labelledby="pfSheetTtl">
+        <h2 class="pe-card-title" id="pfSheetTtl">1on1シート(人柄と、紹介のコツ)</h2>
+        <p class="pe-hint pe-card-lead">1on1 の前に相手が読む内容です。メンバーがあなたを紹介するときの「ひとこと」にも使われます。</p>
+        <div class="pe-grid">
+          <label class="pe-field"><span class="pe-label">強み・選ばれる理由</span><span class="pe-hint">同業の中で、あなたが選ばれる理由は?</span><textarea name="strengths" rows="4" maxlength="400"></textarea></label>
+          <label class="pe-field"><span class="pe-label">紹介するときのひとこと</span><span class="pe-hint">例:「HPで問い合わせを増やしたいなら、まず〇〇さんに聞いてみて」</span><textarea name="pitch" rows="4" maxlength="200"></textarea></label>
+          <label class="pe-field"><span class="pe-label">紹介の注意点・NG</span><span class="pe-hint">例: 個人のお客様は受けていません / 新潟県外は対応できません</span><textarea name="ng" rows="3" maxlength="300"></textarea></label>
+          <label class="pe-field"><span class="pe-label">いまの目標</span><span class="pe-hint">例: 今年中に県央エリアの取引先を10社増やす</span><textarea name="goals" rows="3" maxlength="300"></textarea></label>
+          <label class="pe-field is-full"><span class="pe-label">人柄(出身・趣味・家族・好きなこと)</span><span class="pe-hint">共通点が見つかると、つながりが深まります。</span><textarea name="personal" rows="3" maxlength="400"></textarea></label>
+        </div>
+      </section>
+
+      <section class="pe-card" id="pfRange" aria-labelledby="pfRangeTtl">
+        <h2 class="pe-card-title" id="pfRangeTtl">活動範囲</h2>
+        <div class="pe-field is-full">
+          <span class="pe-label">対面で会えるところ</span>
+          <div class="adm-checks">
+            <label><input type="checkbox" name="faceAreas" value="niigata"> 新潟で対面可</label>
+            <label><input type="checkbox" name="faceAreas" value="tokyo"> 東京・関東で対面可</label>
+          </div>
+        </div>
+        <div class="pe-grid">
+          <label class="pe-field"><span class="pe-label">対面の表記</span><input type="text" name="face" maxlength="60" placeholder="例: 新潟市内・県央"></label>
+          <label class="pe-field"><span class="pe-label">オンライン</span>
             <select name="online">
               <option value="unknown">未入力</option>
               <option value="all">全国対応</option>
@@ -123,23 +191,44 @@
             </select>
           </label>
         </div>
-      </fieldset>
+      </section>
 
-      <fieldset class="adm-group" id="pfLinks">
-        <legend>ホームページ・SNS・資料(詳細画面に表示)</legend>
-        <p class="prof-hint">URL を貼ると、Instagram・Facebook・LINE・SASAEAI などは自動で種類が入ります。詳細画面では、丸い絵の札になり、押すとそのページが開きます。</p>
+      <section class="pe-card" id="pfLinks" aria-labelledby="pfLinksTtl">
+        <h2 class="pe-card-title" id="pfLinksTtl">SNS・リンク・資料</h2>
+        <p class="pe-hint pe-card-lead">URL を貼ると、Instagram・Facebook・LINE・SASAEAI などは自動で種類が入ります。早見表の詳細では、丸い絵の札になり、押すとそのページが開きます。</p>
         <div id="fLinks" class="lk-editor"></div>
-      </fieldset>
+      </section>
 
-      <fieldset class="adm-group" id="pfDiag">
-        <legend>紹介診断の設定</legend>
+      <section class="pe-card" id="pfImages" aria-labelledby="pfImagesTtl">
+        <h2 class="pe-card-title" id="pfImagesTtl">画像(チラシ・作品・資料など)</h2>
+        <p class="pe-hint pe-card-lead">チラシ・作品・メニュー表などの画像を、12枚まで入れられます。早見表の詳細の「画像」に並び、押すと大きく見られます。<b>画像は、追加・削除したときにすぐ保存されます</b>(下の「保存する」は不要です)。</p>
+        <div class="pe-gallery" id="pfGallery"></div>
+        <div class="pe-btns pe-gallery-foot">
+          <button type="button" class="pe-mini is-main" id="pfImgAdd">+ 画像を追加</button>
+          <span class="pe-hint" id="pfImgCount"></span>
+        </div>
+        <p class="pe-hint pe-img-state" id="pfImgState" aria-live="polite"></p>
+      </section>
+
+      <section class="pe-card" id="pfDiag" aria-labelledby="pfDiagTtl">
+        <h2 class="pe-card-title" id="pfDiagTtl">紹介診断の設定</h2>
         <p class="adm-sub">できること(ジャンル)— 当てはまるものをすべて選ぶと、一覧のタグと検索に出ます <span class="prof-count" id="topicCount"></span></p>
         <div class="adm-checks" id="fTopics"></div>
         <p class="adm-sub">紹介してほしい相手の業種</p>
         <div class="adm-checks" id="fTargets"></div>
         <p class="adm-sub">紹介してほしい相手のタイプ</p>
         <div class="adm-checks" id="fProspects"></div>
-      </fieldset>
+      </section>
+
+      <section class="pe-card" id="pfAccount" aria-labelledby="pfAccountTtl">
+        <h2 class="pe-card-title" id="pfAccountTtl">アカウント</h2>
+        <div class="pe-btns">
+          <a class="pe-mini" href="../app/#me/password">パスワードを変える・決める</a>
+          <a class="pe-mini" href="../app/#me/notify">通知の設定</a>
+          <a class="pe-mini" href="../app/#me">マイページ</a>
+          <button type="button" class="pe-mini is-danger" id="pfLogout">ログアウト</button>
+        </div>
+      </section>
 
       <!-- 保存ボタンは画面の下に固定(長いフォームのどこからでも保存できる)。保存できない理由もここに出す -->
       <div class="prof-actions">
@@ -162,20 +251,20 @@
     <nav class="ref-footer-nav"><a href="../terms/">利用規約</a></nav>
     <p>© 2026 BT-EX5</p>
     <p class="site-credit">Created by <a href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=credit" target="_blank" rel="noopener">Shoma Yamamoto</a></p>
-    <a class="site-maker" href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=footer_logo" target="_blank" rel="noopener"><img src="../assets/lumenium-logo.svg?v=202611290605" alt="Lumenium" width="115" height="24"><span>Webサイト・システム制作のご相談はこちら</span></a>
+    <a class="site-maker" href="https://lumenium.net/?utm_source=bt-ex5&amp;utm_medium=referral&amp;utm_campaign=footer_logo" target="_blank" rel="noopener"><img src="../assets/lumenium-logo.svg?v=202611290626" alt="Lumenium" width="115" height="24"><span>Webサイト・システム制作のご相談はこちら</span></a>
   </footer>
 
   <div class="ref-toast" id="refToast" role="status" hidden></div>
 
-  <script src="../referral/data.js?v=202611290605"></script>
-  <script src="../auth/api.js?v=202611290605"></script>
-  <script src="../auth/session.js?v=202611290605"></script>
-  <script src="../auth/profile-transfer.js?v=202611290605"></script>
-  <script src="../referral/links-editor.js?v=202611290605"></script>
-  <script src="profile.js?v=202611290605"></script>
-  <script src="../opening/intro.js?v=202611290605"></script>
-  <script src="../app/tab-dock.js?v=202611290605"></script>
-  <script src="../assets/icons.js?v=202611290605"></script>
-  <script src="../app/nav.js?v=202611290605" data-tab="me"></script>
+  <script src="../referral/data.js?v=202611290626"></script>
+  <script src="../auth/api.js?v=202611290626"></script>
+  <script src="../auth/session.js?v=202611290626"></script>
+  <script src="../auth/profile-transfer.js?v=202611290626"></script>
+  <script src="../referral/links-editor.js?v=202611290626"></script>
+  <script src="profile.js?v=202611290626"></script>
+  <script src="../opening/intro.js?v=202611290626"></script>
+  <script src="../app/tab-dock.js?v=202611290626"></script>
+  <script src="../assets/icons.js?v=202611290626"></script>
+  <script src="../app/nav.js?v=202611290626" data-tab="me"></script>
 </body>
 </html>

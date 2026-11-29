@@ -255,7 +255,7 @@
     });
   }
   function shortBiz(m) {
-    const t = String((m && m.business) || "").replace(/\s+/g, " ");
+    const t = App.plain((m && m.business) || "").replace(/\s+/g, " ");
     return t.length > 120 ? `${t.slice(0, 120)}…` : t;
   }
   // 紹介した人 → 紹介先のメンバーへ
@@ -395,7 +395,7 @@
         if (wantBox.hidden) return;
         App.fill(wantBox, h("p", null, `${m.name}さんの欲しい紹介`),
           r.length ? h("ol", { class: "app-rank" }, r.slice(0, 5).map((t, i) => h("li", { class: `is-r${i + 1}` }, h("b", null, `${i + 1}位`), h("span", null, t))))
-            : h("p", { class: "ref-want-text" }, m.wants));
+            : h("p", { class: "ref-want-text" }, App.plain(m.wants)));
       };
       const picker = App.memberPicker({ value: toId && App.memberById(toId) ? toId : null, exclude: [App.session.memberId], label: "紹介先のメンバー", onchange: (ids) => drawWant(ids[0]) });
       drawWant(picker.getValue());

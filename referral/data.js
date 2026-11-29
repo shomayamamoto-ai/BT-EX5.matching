@@ -1551,6 +1551,20 @@ const REF_TEXT_FIXES = [
   // 2026年11月15日: 「事業者向けシステム改善」→「AI特化のシステム改善」(上の書きかえのあとに行う)
   { id: "yamamoto", fields: ["company", "business", "selfIntro"], from: "AI歴4年のオタクによる事業者向けシステム改善", to: "AI歴4年のオタクによるAI特化のシステム改善" },
 ];
+// プロフィールの長い文の「かざり」(プロフィールの編集の「強調」「見出し」のボタンで入る)。
+//   《 》で囲んだところ = 強調(赤い太字)/【 】で囲んだところ = 見出し(太字。かっこはそのまま)
+// 早見表の詳細・カードでは目立たせて出す。ほかの画面(スライド・紹介文のコピーなど)では、かっこのまま読める
+function refRichHtml(text) {
+  const esc = String(text === undefined || text === null ? "" : text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return esc
+    .replace(/《([^《》\n]{1,300})》/g, '<em class="rt-em">$1</em>')
+    .replace(/【([^【】\n]{1,80})】/g, '<b class="rt-h">【$1】</b>');
+}
+// 飾りの印を外したふつうの文(コピーする紹介文・スライド・一覧の短い文など、飾りを出さないところで使う)。
+// 《 》だけを外し、【 】は見出しの記号としてそのまま残す
+function refPlain(text) {
+  return String(text === undefined || text === null ? "" : text).replace(/《([^《》\n]{1,300})》/g, "$1");
+}
 function refFixTexts(list) {
   (Array.isArray(list) ? list : []).forEach((m) => {
     if (!m) return;

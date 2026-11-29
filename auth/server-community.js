@@ -2754,6 +2754,107 @@
     },
   });
 
+  // ---------- プロフィールの画像(チラシ・作品・資料など。本人がプロフィールの編集で入れる) ----------
+  // 画像は JPEG などの data URL。1枚をスプレッドシートの1セルに収まる大きさに分けて置き(env.blobs)、
+  // 一覧(だれの・どの画像か)は本体の memberImages に持つ。1人12枚まで。
+  //   getMemberImages(ログインした人。その方の画像の一覧)/ getMemberImage(1枚)
+  //   addMyImage(自分の画像を足す)/ deleteMyImage(自分の画像を消す)/ moveMyImage(自分の画像の順番を変える)
+  //   adminDeleteMemberImage(運営: ほかの方の画像を消す)
+  var MIMG_MAX = 12, MIMG_SIZE = 600000, MIMG_CHUNK = 45000, MIMG_THUMB = 40000;
+  BtexServerCore.registerModule({
+    mutating: ["addMyImage", "deleteMyImage", "moveMyImage", "adminDeleteMemberImage"],
+    create: function (c) {
+      function bget(db, k) { return c.blobs ? c.blobs.get(k) || "" : ((db.memberImgBlobs || {})[k] || ""); }
+      function bset(db, k, v) {
+        if (c.blobs) { c.blobs.set(k, v); return; }
+        if (!db.memberImgBlobs) db.memberImgBlobs = {};
+        if (v) db.memberImgBlobs[k] = v; else delete db.memberImgBlobs[k];
+      }
+      function session(body) { var db = c.ensureDb(); var a = c.authSession(db, body.sessionToken); return a ? { db: db, a: a } : null; }
+      function listOf(db, mid) { return ((db.memberImages || {})[mid] || []).slice(); }
+      // 一覧には小さな版(thumb)もつける(1回の読みこみで並べられるように)
+      function view(db, mid, list) { return list.map(function (m) { return { id: m.id, at: m.at, label: m.label || "", w: m.w || 0, h: m.h || 0, thumb: m.t ? bget(db, "mimgt:" + mid + ":" + m.id) : "" }; }); }
+      function setList(db, mid, list) {
+        if (!db.memberImages) db.memberImages = {};
+        if (list.length) db.memberImages[mid] = list; else delete db.memberImages[mid];
+      }
+      function dropBlobs(db, mid, m) {
+        for (var k = 0; k < (m.n || 0); k++) bset(db, "mimg:" + mid + ":" + m.id + ":" + k, "");
+        if (m.t) bset(db, "mimgt:" + mid + ":" + m.id, "");
+      }
+      function getMemberImages(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        var mid = c.cleanStr(body.memberId, 40) || x.a.user.memberId;
+        return c.ok({ memberId: mid, images: view(x.db, mid, listOf(x.db, mid)), max: MIMG_MAX });
+      }
+      function getMemberImage(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        var mid = c.cleanStr(body.memberId, 40), id = c.cleanStr(body.id, 40);
+        var m = c.find(listOf(x.db, mid), function (v) { return v.id === id; });
+        if (!m) return c.fail("NOT_FOUND");
+        var data = "";
+        for (var k = 0; k < m.n; k++) data += bget(x.db, "mimg:" + mid + ":" + id + ":" + k);
+        return c.ok({ data: data });
+      }
+      function addMyImage(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        var mid = x.a.user.memberId, db = x.db;
+        var s = String(body.data || "");
+        if (s.length > MIMG_SIZE || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)) return c.fail("INVALID_REQUEST", "画像が大きすぎるか、形式が読めません。別の画像でお試しください。");
+        var list = listOf(db, mid);
+        if (list.length >= MIMG_MAX) return c.fail("INVALID_REQUEST", "画像は" + MIMG_MAX + "枚までです。いらない画像を消してから足してください。");
+        var id = "mi_" + c.randomHex(6), n = Math.ceil(s.length / MIMG_CHUNK);
+        for (var k = 0; k < n; k++) bset(db, "mimg:" + mid + ":" + id + ":" + k, s.slice(k * MIMG_CHUNK, (k + 1) * MIMG_CHUNK));
+        var w = Math.max(0, Math.min(10000, Number(body.w) || 0)), h = Math.max(0, Math.min(10000, Number(body.h) || 0));
+        var th = String(body.thumb || "");
+        if (th.length > MIMG_THUMB || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(th)) th = "";
+        if (th) bset(db, "mimgt:" + mid + ":" + id, th);
+        list.push({ id: id, n: n, t: th ? 1 : 0, at: c.nowMs(), label: c.cleanStr(body.label, 60), w: w, h: h });
+        setList(db, mid, list);
+        c.saveDb(db);
+        return c.ok({ id: id, images: view(db, mid, list) });
+      }
+      function removeImage(db, mid, id) {
+        var list = listOf(db, mid);
+        var m = c.find(list, function (v) { return v.id === id; });
+        if (!m) return null;
+        dropBlobs(db, mid, m);
+        list = list.filter(function (v) { return v.id !== id; });
+        setList(db, mid, list);
+        c.saveDb(db);
+        return list;
+      }
+      function deleteMyImage(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        var list = removeImage(x.db, x.a.user.memberId, c.cleanStr(body.id, 40));
+        return list ? c.ok({ images: view(x.db, x.a.user.memberId, list) }) : c.fail("NOT_FOUND");
+      }
+      function moveMyImage(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        var mid = x.a.user.memberId, list = listOf(x.db, mid), id = c.cleanStr(body.id, 40);
+        var i = c.findIndex(list, function (v) { return v.id === id; });
+        if (i < 0) return c.fail("NOT_FOUND");
+        var j = Math.max(0, Math.min(list.length - 1, i + (Number(body.dir) < 0 ? -1 : 1)));
+        if (i !== j) { var t = list[i]; list[i] = list[j]; list[j] = t; setList(x.db, mid, list); c.saveDb(x.db); }
+        return c.ok({ images: view(x.db, mid, list) });
+      }
+      function adminDeleteMemberImage(body) {
+        var x = session(body);
+        if (!x) return c.fail("SESSION_INVALID");
+        if (!x.a.isAdmin) return c.fail("FORBIDDEN_ADMIN");
+        var mid = c.cleanStr(body.memberId, 40);
+        var list = removeImage(x.db, mid, c.cleanStr(body.id, 40));
+        return list ? c.ok({ images: view(x.db, mid, list) }) : c.fail("NOT_FOUND");
+      }
+      return { actions: { getMemberImages: getMemberImages, getMemberImage: getMemberImage, addMyImage: addMyImage, deleteMyImage: deleteMyImage, moveMyImage: moveMyImage, adminDeleteMemberImage: adminDeleteMemberImage } };
+    },
+  });
+
   // ---------- 顔写真(30秒プレゼンの画面・名簿で使う) ----------
   // 写真は小さな JPEG(data:image/jpeg;base64,…)。名簿の本体とは別の置き場所(env.blobs)に入れ、
   // 本体には「いつ変えたか」(photoRevs)だけを持つ。置き場所がないとき(お試し版の古い形)は本体に入れる。

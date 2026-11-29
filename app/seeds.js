@@ -87,7 +87,7 @@
         App.toast(o.id ? "直しました" : "メモしました。「紹介のタネ」にたまります");
         if (onDone) onDone(saved);
       } },
-      m && m.wants ? h("p", { class: "app-lead seed-wants" }, h("b", null, `${m.name}さんの求める紹介:`), m.wants.length > 140 ? `${m.wants.slice(0, 140)}…` : m.wants) : null,
+      m && m.wants ? h("p", { class: "app-lead seed-wants" }, h("b", null, `${m.name}さんの求める紹介:`), ((w) => (w.length > 140 ? `${w.slice(0, 140)}…` : w))(App.plain(m.wants))) : null,
       o.toId ? null : App.field("だれに紹介できそう?", picker),
       App.field("メモ(だれを・どんな話を)", note, "自分だけが見られます。思いついたことを短くで大丈夫です"),
       err,
@@ -131,7 +131,7 @@
             h("div", { class: "mtg-head" }, App.avatar(m.name),
               h("div", { class: "mtg-name" }, h("b", null, m.name), h("small", null, m.company || m.category || "")),
               going.has(m.id) ? App.chip("出席予定", "good") : absent.has(m.id) ? App.chip("欠席", "mute") : null),
-            m.wants ? h("p", { class: "mtg-wants" }, h("span", null, "求める紹介"), m.wants.length > 90 ? `${m.wants.slice(0, 90)}…` : m.wants) : null,
+            m.wants ? h("p", { class: "mtg-wants" }, h("span", null, "求める紹介"), ((w) => (w.length > 90 ? `${w.slice(0, 90)}…` : w))(App.plain(m.wants))) : null,
             (m.triggers || []).length ? h("p", { class: "mtg-trig" }, (m.triggers || []).slice(0, 3).map((t) => h("span", null, t))) : null,
             h("div", { class: "mtg-acts" },
               h("button", { type: "button", class: "app-btn primary small mtg-seed", onclick: () => seedForm({ toId: m.id, eventId: ev ? ev.id : "", eventTitle: ev ? ev.title : "", eventDate: ev ? ev.date : "" }, (x) => { seeds.unshift(x); draw(); }) },

@@ -121,7 +121,7 @@
             m.kana ? h("small", { class: "ev-new-kana" }, m.kana) : null,
             m.company ? h("small", { class: "ev-new-co" }, m.company) : null,
             h("span", { class: "ev-new-tags" }, m.category ? h("span", null, m.category) : null, m.base && m.base !== "未設定" ? h("span", null, `${m.base}拠点`) : null))),
-        m.wants ? h("p", { class: "ev-new-wants" }, h("span", null, "求める紹介"), String(m.wants).replace(/\s+/g, " ").slice(0, 80) + (String(m.wants).length > 80 ? "…" : "")) : null,
+        m.wants ? h("p", { class: "ev-new-wants" }, h("span", null, "求める紹介"), ((w) => w.replace(/\s+/g, " ").slice(0, 80) + (w.length > 80 ? "…" : ""))(App.plain(m.wants))) : null,
         h("div", { class: "app-btn-row" },
           h("a", { class: "app-btn ghost small", href: App.profileHref(m.id, "events") }, "プロフィールを見る"),
           canLog ? h("a", { class: "app-btn primary small", href: `#log/1on1?new&with=${encodeURIComponent(m.id)}` }, "1on1 を予定する") : null)))));
