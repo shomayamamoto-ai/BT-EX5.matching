@@ -1607,6 +1607,8 @@
   // gap: 0秒のあと次の人へ移るまでの秒数(0 なら自動で移らない)
   App.roundRun = function (people, per0, gap, title, opts = {}) {
     App.timerSound.ready();
+    // はじめたときのプレゼンの画面(#present?event=… の定例会も)。終わったら、ここへ戻る
+    const startHash = /^#present/.test(location.hash) ? location.hash : "#present";
     const solo = !!opts.solo; // 自分だけのタイマー(人の紹介を出さない)
     const isDeck = (p) => p && p.kind === "deck";
     const isPerson = (p) => p && p.kind !== "deck" && p.kind !== "timer";
@@ -2870,15 +2872,38 @@
       document.removeEventListener("visibilitychange", onVisible);
       clearTimeout(idleTimer);
       if (fast === true) { box.remove(); return; }
-      // 全画面のまま閉じると Safari で真っ白になることがあるので、先に全画面をやめる(出席コードの動画だけを全画面にしているときも)
+      // ふわっと消してから外し、スライドのページ(プレゼンの画面)に戻る
+      const leave = () => {
+        box.classList.add("is-closing");
+        setTimeout(() => {
+          box.remove();
+          document.documentElement.classList.remove("round-open");
+          backToPage();
+        }, 300);
+      };
+      // 全画面のときは、全画面が終わってから外す(全画面が終わる途中で画面を外すと、Safari で真っ白のままになることがあるため)。
+      // 出席コードの動画だけを全画面にしているときも同じ。終わりの知らせが来ないときも、1.2秒たったら進める
       const fe = fsEl();
-      if (fe && (fe === document.documentElement || box.contains(fe))) fsExit();
-      box.classList.add("is-closing");
-      setTimeout(() => {
-        box.remove();
-        document.documentElement.classList.remove("round-open");
-        if (!/^#present/.test(location.hash)) { try { history.replaceState(null, "", "#present"); } catch { /* noop */ } App.route(); }
-      }, 300);
+      if (fe && (fe === document.documentElement || box.contains(fe))) {
+        let went = false;
+        const after = () => {
+          if (went) return;
+          went = true;
+          document.removeEventListener("fullscreenchange", after); document.removeEventListener("webkitfullscreenchange", after);
+          setTimeout(leave, 120); // 全画面が終わったあとの画面の大きさが落ち着くのを待つ
+        };
+        document.addEventListener("fullscreenchange", after); document.addEventListener("webkitfullscreenchange", after);
+        setTimeout(after, 1200);
+        fsExit();
+      } else leave();
+    }
+    // 閉じたあと: スライドのページ(プレゼンの画面)を、いちばん上から出し直す
+    // (前は、はじめたときの場所(画面の下のほうの「はじめる」ボタンのあたり)のまま戻っていて、スライドのページに戻ったように見えなかった。2026年11月29日、運営の依頼)。
+    // 選んだ人・順番・出席コードなどはこの端末に覚えてあるので、出し直しても消えない。自分で使うタイマーは、はじめた場所のまま
+    function backToPage() {
+      if (solo && /^#present/.test(location.hash)) return;
+      try { if (location.hash !== startHash) history.replaceState(null, "", startHash); } catch { /* noop */ }
+      Promise.resolve(App.route()).then(() => window.dispatchEvent(new Event("resize"))).catch(() => {});
     }
     function onKey(e) {
       if (e.isComposing || e.keyCode === 229) return; // 日本語の入力の途中
@@ -2897,17 +2922,15 @@
       }
     }
     document.addEventListener("keydown", onKey);
-    // 「見たまま編集」(app/slide-edit.js): 書きかえた文字・足した文字や写真をスライドに重ねる。進行役は上の「編集」から直せる
+    // 「見たまま編集」(app/slide-edit.js): 書きかえた文字・足した文字や写真をスライドに重ねる。進行役は、準備の画面の「スライドを見たまま編集する」から直せる
     if (opts.deck && opts.edit && App.slideEdits) {
       editor = App.slideEdits.attach({
         box, slide, people, edit: opts.edit, idx: () => idx, go: (i) => go(i), fit: fitDeck,
         redraw: () => { const c0 = carNow(); const ci = c0 ? c0.i : 0; drawSlide(); draw(); const c1 = carNow(); if (c1 && ci) c1.show(ci, true); },
         relaunch: (key, st) => { opts.edit.relaunch(key, st); closeRun(true); },
       });
-      if (opts.edit.canEdit) {
-        const eb = h("button", { type: "button", class: "se-open", onclick: () => editor.start() }, lineIcon("pen"), h("span", null, "編集"));
-        if (jump) jump.after(eb); else box.querySelector(".pr-top").append(eb);
-      }
+      // スライドの画面の中には「編集」ボタンを置かない(2026年11月29日、運営の依頼)。
+      // 直すときは、準備の画面の「スライドを見たまま編集する」から開く(opts.editing で、はじめから編集の状態で開く)
     }
     // 編集で並びを変えたあと: 同じスライドから開き直す
     if (opts.startKey) {
