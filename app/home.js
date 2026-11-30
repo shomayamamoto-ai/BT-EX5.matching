@@ -379,7 +379,8 @@
     const [label, lead] = SIGNAL[sg.color] || SIGNAL.gray;
     const goal = sg.total >= 70 ? null : sg.total >= 50 ? 70 : sg.total >= 30 ? 50 : 30;
     const fmtV = (it) => (it.unit === "円" ? App.yen(it.value) : it.unit === "%" ? `${it.value}%` : `${it.value}${it.unit}`);
-    const tipText = (it) => (it.next.more ? `あと${it.next.more}${it.count}で` : it.unit === "%" ? `出席率が ${it.next.at}% になると` : `${App.yen(it.next.at)}に届くと`);
+    // 出席率のいちばん下の段(0.01%)は「0.01%」と出さず、「1回でも出席すると」と言う
+    const tipText = (it) => (it.next.more ? `あと${it.next.more}${it.count}で` : it.unit === "%" ? (it.next.at < 1 ? "1回でも出席すると" : `出席率が ${it.next.at}% になると`) : `${App.yen(it.next.at)}に届くと`);
     // 次の段に上がるといちばん点が増えるものから、おすすめを2つ
     const tips = sg.items.filter((it) => it.next).sort((a, b) => b.next.pt - a.next.pt).slice(0, 2);
     const how = h("div", { class: "home-signal-how", hidden: true },

@@ -665,7 +665,8 @@
     $("#pfUrl").value = profileUrl();
     $("#pfUrlOpen").href = `../referral/#member=${encodeURIComponent(me.id)}`;
     const unit = typeof REF_UNIT_LABEL !== "undefined" ? REF_UNIT_LABEL : "BT-EX5";
-    $("#pfUnit").innerHTML = [unit, me.team ? `チーム ${me.team}` : ""].filter(Boolean).map((t) => `<span class="pe-chip">${escapeHtml(t)}</span>`).join("");
+    const team = me.team ? (/^(チーム|team)/i.test(String(me.team).trim()) ? me.team : `チーム ${me.team}`) : "";
+    $("#pfUnit").innerHTML = [unit, team].filter(Boolean).map((t) => `<span class="pe-chip">${escapeHtml(t)}</span>`).join("");
   }
 
   // ============================================
